@@ -9,7 +9,7 @@ index 359a109..e032e6b 100644
  /* Inter Variable Fonts */
  @font-face {
 diff --git a/apps/remix/app/components/dialogs/sign-field-signature-dialog.tsx b/apps/remix/app/components/dialogs/sign-field-signature-dialog.tsx
-index 1779cfa..beecbf6 100644
+index b74b3f0..e17d6f1 100644
 --- a/apps/remix/app/components/dialogs/sign-field-signature-dialog.tsx
 +++ b/apps/remix/app/components/dialogs/sign-field-signature-dialog.tsx
 @@ -13,10 +13,22 @@ export type SignFieldSignatureDialogProps = {
@@ -36,8 +36,8 @@ index 1779cfa..beecbf6 100644
      const [localSignature, setLocalSignature] = useState(initialSignature);
  
      return (
-@@ -24,9 +36,7 @@ export const SignFieldSignatureDialog = createCallable<SignFieldSignatureDialogP
-         <DialogContent position="center">
+@@ -34,9 +46,7 @@ export const SignFieldSignatureDialog = createCallable<SignFieldSignatureDialogP
+         >
            <div>
              <DialogHeader>
 -              <DialogTitle>
@@ -47,7 +47,7 @@ index 1779cfa..beecbf6 100644
              </DialogHeader>
  
              <SignaturePad
-@@ -47,7 +57,7 @@ export const SignFieldSignatureDialog = createCallable<SignFieldSignatureDialogP
+@@ -57,7 +67,7 @@ export const SignFieldSignatureDialog = createCallable<SignFieldSignatureDialogP
              </Button>
  
              <Button type="button" disabled={!localSignature} onClick={() => call.end(localSignature || null)}>
@@ -89,7 +89,7 @@ index 8ec2a6f..26fc7c7 100644
          setFullName(data.name);
        }
 diff --git a/apps/remix/app/components/embed/embed-document-signing-page-v2.tsx b/apps/remix/app/components/embed/embed-document-signing-page-v2.tsx
-index 0d31eaa..aff4c55 100644
+index db8dbbf..47d2695 100644
 --- a/apps/remix/app/components/embed/embed-document-signing-page-v2.tsx
 +++ b/apps/remix/app/components/embed/embed-document-signing-page-v2.tsx
 @@ -6,12 +6,12 @@ import { dynamicActivate } from '@documenso/lib/utils/i18n';
@@ -107,7 +107,7 @@ index 0d31eaa..aff4c55 100644
  import { EmbedDocumentCompleted } from './embed-document-completed';
  import { EmbedDocumentRejected } from './embed-document-rejected';
  import { EmbedSigningProvider } from './embed-signing-context';
-@@ -146,6 +146,9 @@ export const EmbedSignDocumentV2ClientPage = ({
+@@ -147,6 +147,9 @@ export const EmbedSignDocumentV2ClientPage = ({
      try {
        const data = ZSignDocumentEmbedDataSchema.parse(JSON.parse(decodeURIComponent(atob(hash))));
  
@@ -220,7 +220,7 @@ index 11b5e0c..5018853 100644
                <div className="flex items-center gap-3">
                  {recipient.role !== RecipientRole.VIEWER && (
 diff --git a/apps/remix/app/components/general/envelope-editor/envelope-editor-header.tsx b/apps/remix/app/components/general/envelope-editor/envelope-editor-header.tsx
-index 5e35ca8..df98815 100644
+index bc99c26..14808ca 100644
 --- a/apps/remix/app/components/general/envelope-editor/envelope-editor-header.tsx
 +++ b/apps/remix/app/components/general/envelope-editor/envelope-editor-header.tsx
 @@ -21,10 +21,10 @@ import { match } from 'ts-pattern';
@@ -253,7 +253,7 @@ index 5e35ca8..df98815 100644
            )}
            <Separator orientation="vertical" className="h-6 shrink-0" />
 diff --git a/apps/remix/app/components/general/envelope-signing/envelope-signer-header.tsx b/apps/remix/app/components/general/envelope-signing/envelope-signer-header.tsx
-index d4cddf1..51ec9db 100644
+index 1549c14..fdbe25a 100644
 --- a/apps/remix/app/components/general/envelope-signing/envelope-signer-header.tsx
 +++ b/apps/remix/app/components/general/envelope-signing/envelope-signer-header.tsx
 @@ -16,10 +16,9 @@ import { match } from 'ts-pattern';
@@ -1013,7 +1013,7 @@ index 0000000..4ade6f3
 +  text-align: left;
 +}
 diff --git a/apps/remix/app/root.tsx b/apps/remix/app/root.tsx
-index b7f1caf..c6e5ea6 100644
+index 6b318a4..7c266c3 100644
 --- a/apps/remix/app/root.tsx
 +++ b/apps/remix/app/root.tsx
 @@ -27,6 +27,7 @@ import { nonceMiddleware } from '~/middleware/nonce';
@@ -1021,10 +1021,10 @@ index b7f1caf..c6e5ea6 100644
  import stylesheet from './app.css?url';
  import { GenericErrorLayout } from './components/general/generic-error-layout';
 +import { HtePoweredBy } from './components/general/hte';
+ import { UserPreferencesProvider } from './providers/user-preferences';
  import { langCookie } from './storage/lang-cookie.server';
  import { themeSessionResolver } from './storage/theme-session.server';
- import { appMetaTags } from './utils/meta';
-@@ -125,6 +126,11 @@ export function LayoutContent({ children }: { children: React.ReactNode }) {
+@@ -132,6 +133,11 @@ export function LayoutContent({ children }: { children: React.ReactNode }) {
    // route tree, attached directly to document.body).
    const matches = useMatches();
    const isRecipientRoute = matches.some((m) => m.id?.startsWith('routes/_recipient+'));
@@ -1036,15 +1036,15 @@ index b7f1caf..c6e5ea6 100644
  
    return (
      // `suppressHydrationWarning` because `remix-themes` intentionally mutates
-@@ -176,6 +182,8 @@ export function LayoutContent({ children }: { children: React.ReactNode }) {
-               <TrpcProvider>
-                 {children}
+@@ -184,6 +190,8 @@ export function LayoutContent({ children }: { children: React.ReactNode }) {
+                 <TrpcProvider>
+                   {children}
  
-+                {showPoweredBy && <HtePoweredBy />}
++                  {showPoweredBy && <HtePoweredBy />}
 +
-                 <Toaster />
-               </TrpcProvider>
-             </TooltipProvider>
+                   <Toaster />
+                 </TrpcProvider>
+               </TooltipProvider>
 diff --git a/apps/remix/app/routes/_unauthenticated+/_layout.tsx b/apps/remix/app/routes/_unauthenticated+/_layout.tsx
 index dd080fb..756047f 100644
 --- a/apps/remix/app/routes/_unauthenticated+/_layout.tsx
@@ -1486,12 +1486,12 @@ index 2f16d47..46cc9d0 100644
 +msgid "Sign and finish"
 +msgstr "Firmar y terminar"
 diff --git a/packages/lib/types/embed-document-sign-schema.ts b/packages/lib/types/embed-document-sign-schema.ts
-index 474b6d8..8b5dd15 100644
+index 844384b..3ba5133 100644
 --- a/packages/lib/types/embed-document-sign-schema.ts
 +++ b/packages/lib/types/embed-document-sign-schema.ts
-@@ -16,4 +16,8 @@ export const ZSignDocumentEmbedDataSchema = ZBaseEmbedDataSchema.extend({
-   lockName: z.boolean().optional().default(false),
+@@ -17,4 +17,8 @@ export const ZSignDocumentEmbedDataSchema = ZBaseEmbedDataSchema.extend({
    allowDocumentRejection: z.boolean().optional(),
+   allowDownloadPDF: z.boolean().optional().default(true),
    showOtherRecipientsCompletedFields: z.boolean().optional(),
 +  // HTE: open the signature pad on the typed signature (HTE Receivables' Send to Fondo, 2026-11-03).
 +  preferTypedSignature: z.boolean().optional(),
