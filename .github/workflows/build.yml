@@ -169,7 +169,8 @@ jobs:
           echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           docker tag hte-documenso:test "$IMAGE:$name"
           docker push "$IMAGE:$name" | tail -2
-          digest=$(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE:$name")
+          digest=$(docker inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$IMAGE:$name" | grep "^${IMAGE}@" | head -1)
+          test -n "$digest"
           echo "$digest" > results/image.txt
           tar --exclude=.git -czf "results/hte-documenso-$name-source.tar.gz" -C src .
           python tools/notes.py "${{ steps.which.outputs.tag }}" "${{ steps.which.outputs.last }}" results/results.json "$digest" \
