@@ -16,10 +16,13 @@ and the service fetches it to file (see service.py).
 from __future__ import annotations
 
 import json
+import threading
 
 import httpx
 
 from .csrpdf import Field
+
+_REAL_HTTPX_CLIENT = httpx.Client
 
 
 class DocumensoError(RuntimeError):
@@ -31,6 +34,22 @@ class Documenso:
         self.base = base_url.rstrip("/") + "/api/v2"
         self.token = token
         self.timeout = timeout
+        self._client_lock = threading.Lock()
+        self._client: httpx.Client | None = None
+
+    def _pooled(self) -> httpx.Client | None:
+        if httpx.Client is not _REAL_HTTPX_CLIENT:
+            return None
+        with self._client_lock:
+            if self._client is None or self._client.is_closed:
+                self._client = httpx.Client(timeout=self.timeout)
+            return self._client
+
+    def close(self) -> None:
+        with self._client_lock:
+            if self._client is not None and not self._client.is_closed:
+                self._client.close()
+            self._client = None
 
     @property
     def ready(self) -> bool:
@@ -41,8 +60,12 @@ class Documenso:
             raise DocumensoError("Documenso is not set up: no API token on the server.")
         headers = {"Authorization": self.token, "Accept": "application/json"}
         try:
-            with httpx.Client(timeout=self.timeout) as client:
-                r = client.request(method, self.base + path, headers=headers, **kw)
+            pooled = self._pooled()
+            if pooled is not None:
+                r = pooled.request(method, self.base + path, headers=headers, **kw)
+            else:
+                with httpx.Client(timeout=self.timeout) as client:
+                    r = client.request(method, self.base + path, headers=headers, **kw)
         except httpx.HTTPError as exc:
             raise DocumensoError(f"Documenso could not be reached ({exc.__class__.__name__}).") from exc
         if r.status_code >= 400:
@@ -173,18 +196,27 @@ class Documenso:
             if not url:
                 raise DocumensoError("Documenso gave no file for " + path)
             try:                                   # its own errors as Documenso's too (2026-10-05)
-                with httpx.Client(timeout=self.timeout) as client:
-                    got = client.get(url)
-                    got.raise_for_status()
-                    return got.content
+                pooled = self._pooled()
+                if pooled is not None:
+                    got = pooled.get(url)
+                else:
+                    with httpx.Client(timeout=self.timeout) as client:
+                        got = client.get(url)
+                got.raise_for_status()
+                return got.content
             except httpx.HTTPError as exc:
                 raise DocumensoError(f"Documenso's file could not be fetched ({exc.__class__.__name__}).") from exc
         return r.content
 
     def ping(self) -> dict:
         try:
-            with httpx.Client(timeout=10) as client:
-                r = client.get(self.base.rsplit("/api/v2", 1)[0] + "/api/health")
+            url = self.base.rsplit("/api/v2", 1)[0] + "/api/health"
+            pooled = self._pooled()
+            if pooled is not None:
+                r = pooled.get(url, timeout=10)
+            else:
+                with httpx.Client(timeout=10) as client:
+                    r = client.get(url)
             return r.json()
         except (httpx.HTTPError, ValueError) as exc:
             return {"status": "unreachable", "error": exc.__class__.__name__}

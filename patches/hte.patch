@@ -1,5 +1,5 @@
 diff --git a/apps/remix/app/app.css b/apps/remix/app/app.css
-index 359a109..e032e6b 100644
+index d589648b6..c1abf398c 100644
 --- a/apps/remix/app/app.css
 +++ b/apps/remix/app/app.css
 @@ -1,4 +1,5 @@
@@ -9,7 +9,7 @@ index 359a109..e032e6b 100644
  /* Inter Variable Fonts */
  @font-face {
 diff --git a/apps/remix/app/components/dialogs/sign-field-signature-dialog.tsx b/apps/remix/app/components/dialogs/sign-field-signature-dialog.tsx
-index b74b3f0..e17d6f1 100644
+index b74b3f043..e17d6f144 100644
 --- a/apps/remix/app/components/dialogs/sign-field-signature-dialog.tsx
 +++ b/apps/remix/app/components/dialogs/sign-field-signature-dialog.tsx
 @@ -13,10 +13,22 @@ export type SignFieldSignatureDialogProps = {
@@ -57,7 +57,7 @@ index b74b3f0..e17d6f1 100644
            </DialogFooter>
          </DialogContent>
 diff --git a/apps/remix/app/components/embed/embed-document-signing-page-v1.tsx b/apps/remix/app/components/embed/embed-document-signing-page-v1.tsx
-index 8ec2a6f..26fc7c7 100644
+index 8ec2a6feb..26fc7c7a9 100644
 --- a/apps/remix/app/components/embed/embed-document-signing-page-v1.tsx
 +++ b/apps/remix/app/components/embed/embed-document-signing-page-v1.tsx
 @@ -32,15 +32,16 @@ import { LucideChevronDown, LucideChevronUp } from 'lucide-react';
@@ -89,7 +89,7 @@ index 8ec2a6f..26fc7c7 100644
          setFullName(data.name);
        }
 diff --git a/apps/remix/app/components/embed/embed-document-signing-page-v2.tsx b/apps/remix/app/components/embed/embed-document-signing-page-v2.tsx
-index db8dbbf..47d2695 100644
+index db8dbbff0..47d269530 100644
 --- a/apps/remix/app/components/embed/embed-document-signing-page-v2.tsx
 +++ b/apps/remix/app/components/embed/embed-document-signing-page-v2.tsx
 @@ -6,12 +6,12 @@ import { dynamicActivate } from '@documenso/lib/utils/i18n';
@@ -118,7 +118,7 @@ index db8dbbf..47d2695 100644
          // For documents, only use the hash name if the recipient doesn't already have one.
          // For templates, always allow the hash name to be used.
 diff --git a/apps/remix/app/components/general/app-header.tsx b/apps/remix/app/components/general/app-header.tsx
-index 2717b80..eb23879 100644
+index 92056ef06..1055f084a 100644
 --- a/apps/remix/app/components/general/app-header.tsx
 +++ b/apps/remix/app/components/general/app-header.tsx
 @@ -7,7 +7,7 @@ import { InboxIcon, MenuIcon, SearchIcon } from 'lucide-react';
@@ -155,7 +155,7 @@ index 2717b80..eb23879 100644
            <Link to="/inbox" className="relative block h-10 w-10">
              <InboxIcon className="h-5 w-5 flex-shrink-0 text-muted-foreground transition-colors hover:text-foreground" />
 diff --git a/apps/remix/app/components/general/app-nav-mobile.tsx b/apps/remix/app/components/general/app-nav-mobile.tsx
-index 76eea8c..6ab43be 100644
+index a1d67bc24..bb58d7f7d 100644
 --- a/apps/remix/app/components/general/app-nav-mobile.tsx
 +++ b/apps/remix/app/components/general/app-nav-mobile.tsx
 @@ -6,12 +6,11 @@ import { canAccessOrganisationAnalytics, formatOrganisationAnalyticsPath } from
@@ -182,7 +182,7 @@ index 76eea8c..6ab43be 100644
  
            <p className="text-muted-foreground text-sm">
 diff --git a/apps/remix/app/components/general/document-signing/document-signing-mobile-widget.tsx b/apps/remix/app/components/general/document-signing/document-signing-mobile-widget.tsx
-index 11b5e0c..5018853 100644
+index 9542042e2..1c90abd88 100644
 --- a/apps/remix/app/components/general/document-signing/document-signing-mobile-widget.tsx
 +++ b/apps/remix/app/components/general/document-signing/document-signing-mobile-widget.tsx
 @@ -1,3 +1,4 @@
@@ -190,7 +190,7 @@ index 11b5e0c..5018853 100644
  import { Button } from '@documenso/ui/primitives/button';
  
  import { Plural, Trans } from '@lingui/react/macro';
-@@ -12,6 +13,7 @@ import { useEmbedSigningContext } from '~/components/embed/embed-signing-context
+@@ -13,6 +14,7 @@ import { SIGNING_VIEWPORT_OVERLAY_ATTRIBUTE } from '~/utils/scroll-to-signing-fi
  import { BrandingLogo } from '../branding-logo';
  import EnvelopeSignerForm from '../envelope-signing/envelope-signer-form';
  import { EnvelopeSignerCompleteDialog } from '../envelope-signing/envelope-signing-complete-dialog';
@@ -198,7 +198,7 @@ index 11b5e0c..5018853 100644
  import { useRequiredEnvelopeSigningContext } from './envelope-signing-provider';
  
  export const DocumentSigningMobileWidget = () => {
-@@ -21,6 +23,9 @@ export const DocumentSigningMobileWidget = () => {
+@@ -22,6 +24,9 @@ export const DocumentSigningMobileWidget = () => {
  
    const { recipientFieldsRemaining, recipient, requiredRecipientFields } = useRequiredEnvelopeSigningContext();
  
@@ -208,8 +208,8 @@ index 11b5e0c..5018853 100644
    /**
     * Pre open the widget for assistants to let them know it's there.
     */
-@@ -35,7 +40,9 @@ export const DocumentSigningMobileWidget = () => {
-       <div className="pointer-events-auto w-full max-w-[760px]">
+@@ -36,7 +41,9 @@ export const DocumentSigningMobileWidget = () => {
+       <div className="pointer-events-auto w-full max-w-[760px]" {...{ [SIGNING_VIEWPORT_OVERLAY_ATTRIBUTE]: '' }}>
          <div className="overflow-hidden rounded-xl border border-border bg-card shadow-2xl">
            {/* Main Header Bar */}
 -          <div className="flex items-center justify-between gap-4 p-4">
@@ -220,7 +220,7 @@ index 11b5e0c..5018853 100644
                <div className="flex items-center gap-3">
                  {recipient.role !== RecipientRole.VIEWER && (
 diff --git a/apps/remix/app/components/general/envelope-editor/envelope-editor-header.tsx b/apps/remix/app/components/general/envelope-editor/envelope-editor-header.tsx
-index bc99c26..14808ca 100644
+index bc99c26eb..14808ca5c 100644
 --- a/apps/remix/app/components/general/envelope-editor/envelope-editor-header.tsx
 +++ b/apps/remix/app/components/general/envelope-editor/envelope-editor-header.tsx
 @@ -21,10 +21,10 @@ import { match } from 'ts-pattern';
@@ -253,7 +253,7 @@ index bc99c26..14808ca 100644
            )}
            <Separator orientation="vertical" className="h-6 shrink-0" />
 diff --git a/apps/remix/app/components/general/envelope-signing/envelope-signer-header.tsx b/apps/remix/app/components/general/envelope-signing/envelope-signer-header.tsx
-index 1549c14..fdbe25a 100644
+index 1549c1489..fdbe25a66 100644
 --- a/apps/remix/app/components/general/envelope-signing/envelope-signer-header.tsx
 +++ b/apps/remix/app/components/general/envelope-signing/envelope-signer-header.tsx
 @@ -16,10 +16,9 @@ import { match } from 'ts-pattern';
@@ -308,10 +308,10 @@ index 1549c14..fdbe25a 100644
        </div>
      </nav>
 diff --git a/apps/remix/app/components/general/envelope-signing/envelope-signing-complete-dialog.tsx b/apps/remix/app/components/general/envelope-signing/envelope-signing-complete-dialog.tsx
-index 3f836be..3ca6320 100644
+index b3af509e4..7eac7eeef 100644
 --- a/apps/remix/app/components/general/envelope-signing/envelope-signing-complete-dialog.tsx
 +++ b/apps/remix/app/components/general/envelope-signing/envelope-signing-complete-dialog.tsx
-@@ -21,6 +21,7 @@ import { useEmbedSigningContext } from '~/components/embed/embed-signing-context
+@@ -21,6 +21,7 @@ import { scrollToSigningField } from '~/utils/scroll-to-signing-field';
  import { DocumentSigningCompleteDialog } from '../document-signing/document-signing-complete-dialog';
  import { useRequiredEnvelopeSigningContext } from '../document-signing/envelope-signing-provider';
  import { EnvelopeSigningCscStatus } from './envelope-signing-csc-status';
@@ -319,7 +319,7 @@ index 3f836be..3ca6320 100644
  
  type PendingCscSigning = Extract<EmbedPopupAuthCscOptions, { scope: 'credential' }>;
  
-@@ -372,6 +373,19 @@ export const EnvelopeSignerCompleteDialog = () => {
+@@ -358,6 +359,19 @@ export const EnvelopeSignerCompleteDialog = () => {
  
    const isSubmitting = isPending || isSigningWithCsc || isCscPopupBusy || isRedirecting;
  
@@ -341,7 +341,7 @@ index 3f836be..3ca6320 100644
        isSubmitting={isSubmitting}
 diff --git a/apps/remix/app/components/general/envelope-signing/hte-quick-sign.tsx b/apps/remix/app/components/general/envelope-signing/hte-quick-sign.tsx
 new file mode 100644
-index 0000000..0a046f9
+index 000000000..0a046f95d
 --- /dev/null
 +++ b/apps/remix/app/components/general/envelope-signing/hte-quick-sign.tsx
 @@ -0,0 +1,193 @@
@@ -540,7 +540,7 @@ index 0000000..0a046f9
 +};
 diff --git a/apps/remix/app/components/general/hte.tsx b/apps/remix/app/components/general/hte.tsx
 new file mode 100644
-index 0000000..b29c798
+index 000000000..b29c79884
 --- /dev/null
 +++ b/apps/remix/app/components/general/hte.tsx
 @@ -0,0 +1,71 @@
@@ -617,7 +617,7 @@ index 0000000..b29c798
 +);
 diff --git a/apps/remix/app/hte.css b/apps/remix/app/hte.css
 new file mode 100644
-index 0000000..4ade6f3
+index 000000000..4ade6f3ad
 --- /dev/null
 +++ b/apps/remix/app/hte.css
 @@ -0,0 +1,391 @@
@@ -1013,7 +1013,7 @@ index 0000000..4ade6f3
 +  text-align: left;
 +}
 diff --git a/apps/remix/app/root.tsx b/apps/remix/app/root.tsx
-index 6b318a4..7c266c3 100644
+index 6b318a437..7c266c3d5 100644
 --- a/apps/remix/app/root.tsx
 +++ b/apps/remix/app/root.tsx
 @@ -27,6 +27,7 @@ import { nonceMiddleware } from '~/middleware/nonce';
@@ -1046,7 +1046,7 @@ index 6b318a4..7c266c3 100644
                  </TrpcProvider>
                </TooltipProvider>
 diff --git a/apps/remix/app/routes/_unauthenticated+/_layout.tsx b/apps/remix/app/routes/_unauthenticated+/_layout.tsx
-index dd080fb..756047f 100644
+index dd080fb4b..756047f58 100644
 --- a/apps/remix/app/routes/_unauthenticated+/_layout.tsx
 +++ b/apps/remix/app/routes/_unauthenticated+/_layout.tsx
 @@ -1,25 +1,12 @@
@@ -1078,7 +1078,7 @@ index dd080fb..756047f 100644
          </div>
        </div>
 diff --git a/apps/remix/app/routes/_unauthenticated+/signin.tsx b/apps/remix/app/routes/_unauthenticated+/signin.tsx
-index 5ffd895..32181ef 100644
+index 5ffd89559..32181ef41 100644
 --- a/apps/remix/app/routes/_unauthenticated+/signin.tsx
 +++ b/apps/remix/app/routes/_unauthenticated+/signin.tsx
 @@ -15,11 +15,12 @@ import { msg } from '@lingui/core/macro';
@@ -1222,7 +1222,7 @@ index 5ffd895..32181ef 100644
    );
  }
 diff --git a/apps/remix/app/utils/meta.ts b/apps/remix/app/utils/meta.ts
-index 6c059b9..4bbc60a 100644
+index 6c059b936..4bbc60a3a 100644
 --- a/apps/remix/app/utils/meta.ts
 +++ b/apps/remix/app/utils/meta.ts
 @@ -7,7 +7,7 @@ export const appMetaTags = (title?: MessageDescriptor) => {
@@ -1235,7 +1235,7 @@ index 6c059b9..4bbc60a 100644
      {
        name: 'description',
 diff --git a/apps/remix/server/security-headers.ts b/apps/remix/server/security-headers.ts
-index 8706589..d5568cb 100644
+index 8706589c2..d5568cbe2 100644
 --- a/apps/remix/server/security-headers.ts
 +++ b/apps/remix/server/security-headers.ts
 @@ -68,6 +68,24 @@ const generateNonce = () => {
@@ -1273,7 +1273,7 @@ index 8706589..d5568cb 100644
      directives.push(`frame-ancestors 'none'`);
    } else {
 diff --git a/packages/lib/constants/pdf.test.ts b/packages/lib/constants/pdf.test.ts
-index dc9f5e7..40e88a2 100644
+index dc9f5e7d7..40e88a272 100644
 --- a/packages/lib/constants/pdf.test.ts
 +++ b/packages/lib/constants/pdf.test.ts
 @@ -18,12 +18,21 @@ describe('getSignatureFontFamily', () => {
@@ -1304,10 +1304,10 @@ index dc9f5e7..40e88a2 100644
      expectNotoChain(getSignatureFontFamily('עברית'));
      expectNotoChain(getSignatureFontFamily('도큐멘소'));
 diff --git a/packages/lib/constants/pdf.ts b/packages/lib/constants/pdf.ts
-index 6aa56a6..e68d9be 100644
+index 81dafea3a..dfbeda962 100644
 --- a/packages/lib/constants/pdf.ts
 +++ b/packages/lib/constants/pdf.ts
-@@ -17,11 +17,17 @@ const SIGNATURE_FONT_FAMILY_CAVEAT = 'Caveat';
+@@ -13,11 +13,17 @@ const SIGNATURE_FONT_FAMILY_CAVEAT = 'Caveat';
  const SIGNATURE_FONT_FAMILY_NOTO =
    '"Noto Sans", "Noto Sans Chinese", "Noto Sans Japanese", "Noto Sans Korean", sans-serif';
  
@@ -1328,7 +1328,7 @@ index 6aa56a6..e68d9be 100644
  export const PDF_SIZE_A4_72PPI = {
    width: 595,
 diff --git a/packages/lib/server-only/pdf/render-certificate.ts b/packages/lib/server-only/pdf/render-certificate.ts
-index 9fa2a73..4717a82 100644
+index 9fa2a73c9..4717a821c 100644
 --- a/packages/lib/server-only/pdf/render-certificate.ts
 +++ b/packages/lib/server-only/pdf/render-certificate.ts
 @@ -93,6 +93,45 @@ const contentMaxWidth = 768;
@@ -1470,10 +1470,10 @@ index 9fa2a73..4717a82 100644
      stage.add(page);
  
 diff --git a/packages/lib/translations/es/web.po b/packages/lib/translations/es/web.po
-index 2f16d47..46cc9d0 100644
+index 4175b8f3e..a0cb86071 100644
 --- a/packages/lib/translations/es/web.po
 +++ b/packages/lib/translations/es/web.po
-@@ -16260,3 +16260,11 @@ msgstr ""
+@@ -16724,3 +16724,11 @@ msgstr ""
  #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
  msgid "Zoom out"
  msgstr ""
@@ -1486,7 +1486,7 @@ index 2f16d47..46cc9d0 100644
 +msgid "Sign and finish"
 +msgstr "Firmar y terminar"
 diff --git a/packages/lib/types/embed-document-sign-schema.ts b/packages/lib/types/embed-document-sign-schema.ts
-index 844384b..3ba5133 100644
+index 844384b59..3ba5133f9 100644
 --- a/packages/lib/types/embed-document-sign-schema.ts
 +++ b/packages/lib/types/embed-document-sign-schema.ts
 @@ -17,4 +17,8 @@ export const ZSignDocumentEmbedDataSchema = ZBaseEmbedDataSchema.extend({
@@ -1499,7 +1499,7 @@ index 844384b..3ba5133 100644
 +  openSignature: z.boolean().optional(),
  });
 diff --git a/packages/ui/primitives/signature-pad/signature-pad-type.tsx b/packages/ui/primitives/signature-pad/signature-pad-type.tsx
-index 45e94c7..a236d41 100644
+index 45e94c7be..a236d41e8 100644
 --- a/packages/ui/primitives/signature-pad/signature-pad-type.tsx
 +++ b/packages/ui/primitives/signature-pad/signature-pad-type.tsx
 @@ -1,5 +1,5 @@
@@ -1568,7 +1568,7 @@ index 45e94c7..a236d41 100644
          onChange={(event) => {
            onChange(event.target.value.trimStart());
 diff --git a/packages/ui/primitives/signature-pad/signature-pad.tsx b/packages/ui/primitives/signature-pad/signature-pad.tsx
-index 734daaa..53634af 100644
+index 734daaa97..53634af74 100644
 --- a/packages/ui/primitives/signature-pad/signature-pad.tsx
 +++ b/packages/ui/primitives/signature-pad/signature-pad.tsx
 @@ -67,6 +67,15 @@ export const SignaturePad = ({
