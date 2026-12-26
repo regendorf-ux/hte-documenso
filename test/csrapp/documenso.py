@@ -189,7 +189,7 @@ class Documenso:
         return self._download(f"/envelope/{envelope_id}/certificate/download")
 
     def _download(self, path: str) -> bytes:
-        r = self._call("GET", path)
+        r = self._call("GET", path, follow_redirects=True)
         if "json" in r.headers.get("content-type", ""):
             info = r.json()
             url = info.get("downloadUrl") or info.get("url")
@@ -198,15 +198,19 @@ class Documenso:
             try:                                   # its own errors as Documenso's too (2026-10-05)
                 pooled = self._pooled()
                 if pooled is not None:
-                    got = pooled.get(url)
+                    got = pooled.get(url, follow_redirects=True)
                 else:
-                    with httpx.Client(timeout=self.timeout) as client:
+                    with httpx.Client(timeout=self.timeout, follow_redirects=True) as client:
                         got = client.get(url)
                 got.raise_for_status()
-                return got.content
+                data = got.content
             except httpx.HTTPError as exc:
                 raise DocumensoError(f"Documenso's file could not be fetched ({exc.__class__.__name__}).") from exc
-        return r.content
+        else:
+            data = r.content
+        if not data.startswith(b"%PDF"):
+            raise DocumensoError("Documenso did not return a PDF file.")
+        return data
 
     def ping(self) -> dict:
         try:
